@@ -1,2 +1,12 @@
-/data/olist/
-/.venv/
+.venv/
+.venv-dbt/
+data/
+archive.zip
+__pycache__/
+*.pyc
+.env
+profiles.yml
+dbt_project/target/
+dbt_project/logs/
+dbt_project/dbt_packages/
+dbt_project/.user.yml

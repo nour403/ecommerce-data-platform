@@ -1,0 +1,161 @@
+version: 2
+
+models:
+  - name: stg_olist__orders
+    description: >
+      Cleaned and standardized Olist orders.
+      Grain: one row per order.
+
+    columns:
+      - name: order_id
+        description: Unique identifier of each order.
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        description: Identifier of the customer.
+        data_tests:
+          - not_null
+
+      - name: order_status
+        description: Current status of the order.
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values:
+                  - created
+                  - approved
+                  - invoiced
+                  - processing
+                  - shipped
+                  - delivered
+                  - unavailable
+                  - canceled
+
+      - name: purchased_at
+        description: Order purchase timestamp.
+        data_tests:
+          - not_null
+
+      - name: approved_at
+        description: Order approval timestamp.
+
+      - name: shipped_at
+        description: Date the order was handed to the carrier.
+
+      - name: delivered_at
+        description: Actual customer delivery timestamp.
+
+      - name: estimated_delivery_date
+        description: Expected delivery date.
+  - name: stg_olist__order_items
+    description: One row per order item.
+
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_olist__orders')
+                field: order_id
+
+      - name: order_item_id
+        data_tests:
+          - not_null
+
+  - name: stg_olist__order_payments
+    description: One row per payment transaction.
+
+    columns:
+      - name: order_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_olist__orders')
+                field: order_id
+
+      - name: payment_sequential
+        data_tests:
+          - not_null
+  - name: stg_olist__customers
+    description: Cleaned customer records.
+
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_unique_id
+        data_tests:
+          - not_null
+
+  - name: stg_olist__products
+    description: Cleaned product catalog.
+
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: stg_olist__sellers
+    description: Cleaned seller records.
+
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+  - name: stg_olist__order_reviews
+    description: Cleaned customer reviews.
+
+    columns:
+      - name: review_id
+        data_tests:
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: review_score
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5]
+                quote: false
+
+  - name: stg_olist__geolocation
+    description: Cleaned geographical coordinates.
+
+    columns:
+      - name: zip_code_prefix
+        data_tests:
+          - not_null
+
+      - name: latitude
+        data_tests:
+          - not_null
+
+      - name: longitude
+        data_tests:
+          - not_null
+
+  - name: stg_olist__category_translation
+    description: Portuguese to English category mapping.
+
+    columns:
+      - name: product_category_name
+        data_tests:
+          - unique
+          - not_null
+
+      - name: product_category_name_english
+        data_tests:
+          - not_null

@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: olist
+    database: ecommerce
+    schema: raw
+    description: Raw Brazilian e-commerce data from Olist.
+    tables:
+      - name: orders
+      - name: order_items
+      - name: order_payments
+      - name: order_reviews
+      - name: customers
+      - name: products
+      - name: sellers
+      - name: geolocation
+      - name: category_translation
