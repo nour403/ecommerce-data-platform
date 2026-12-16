@@ -68,3 +68,46 @@ payment totals at one row per order. This lets the dashboard sum payments
 without counting the same order total once per item.
 
 [Reproduce the SQL check](docs/sql/check_payment_fanout.sql).
+
+
+
+
+
+C:\Users\DELL\ecommerce-data-platform>.venv-dbt\Scripts\dbt.exe debug --project-dir dbt_project --profiles-dir dbt_project
+15:19:13  Running with dbt=1.12.7
+15:19:13  dbt version: 1.12.7
+15:19:13  python version: 3.14.3
+15:19:13  python path: C:\Users\DELL\ecommerce-data-platform\.venv-dbt\Scripts\python.exe
+15:19:13  os info: Windows-11-10.0.26300-SP0
+15:19:13  Using profiles dir at dbt_project
+15:19:13  Using profiles.yml file at dbt_project\profiles.yml
+15:19:13  Using dbt_project.yml file at dbt_project\dbt_project.yml
+15:19:13  adapter type: postgres
+15:19:13  adapter version: 1.11.0
+15:19:14  Configuration:
+15:19:14    profiles.yml file [OK found and valid]
+15:19:14    dbt_project.yml file [OK found and valid]
+15:19:14  Required dependencies:
+15:19:14   - git [OK found]
+
+15:19:14  Connection:
+15:19:14    host: 127.0.0.1
+15:19:14    port: 5432
+15:19:14    user: ecommerce
+15:19:14    database: ecommerce
+15:19:14    schema: analytics
+15:19:14    connect_timeout: 10
+15:19:14    role: None
+15:19:14    search_path: None
+15:19:14    keepalives_idle: 0
+15:19:14    sslmode: None
+15:19:14    sslcert: None
+15:19:14    sslkey: None
+15:19:14    sslrootcert: None
+15:19:14    application_name: dbt
+15:19:14    autocommit: False
+15:19:14    retries: 1
+15:19:14  Registered adapter: postgres=1.11.0
+15:19:17    Connection test: [OK connection ok]
+
+15:19:17  All checks passed!

@@ -1,0 +1,33 @@
+version: 2
+
+models:
+  - name: dim_customers
+    description: Customer and geographic attributes.
+    columns:
+      - name: customer_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_products
+    description: Product attributes and category translations.
+    columns:
+      - name: product_id
+        data_tests:
+          - unique
+          - not_null
+
+  - name: dim_sellers
+    description: Seller and geographic attributes.
+    columns:
+      - name: seller_id
+        data_tests:
+          - unique
+          - not_null
+  - name: dim_date
+    description: Calendar dimension.
+    columns:
+      - name: date_day
+        data_tests:
+          - unique
+          - not_null
