@@ -58,14 +58,21 @@ def build_warehouse():
         [str(dbt), "build"],
         ROOT / "dbt_project"
     )
+@task(name="Ingest and validate raw data")
+def ingest_raw_data():
+    python = ROOT / ".venv" / "Scripts" / "python.exe"
 
+    run_command(
+        [str(python), str(ROOT / "ingestion" / "load_olist.py")],
+        ROOT
+    )
 
 @flow(name="Ecommerce Data Pipeline")
 def ecommerce_pipeline():
     start_database()
     check_database()
+    ingest_raw_data()
     build_warehouse()
-
 
 if __name__ == "__main__":
     ecommerce_pipeline()
