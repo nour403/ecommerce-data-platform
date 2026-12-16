@@ -13,9 +13,25 @@ permissions:
 jobs:
   validate:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     env:
       DBT_ENGINE_MANAGE_STATE: "0"
+
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: ecommerce
+          POSTGRES_PASSWORD: ci-only-password
+          POSTGRES_DB: ecommerce
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ecommerce -d ecommerce"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - name: Checkout repository
@@ -47,12 +63,24 @@ jobs:
                 host: localhost
                 port: 5432
                 user: ecommerce
-                password: unused-for-parse
+                password: ci-only-password
                 dbname: ecommerce
                 schema: analytics
                 threads: 2
           EOF
 
+      - name: Load synthetic test data
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: |
+          docker exec -i "$POSTGRES_CONTAINER" \
+            psql -U ecommerce -d ecommerce \
+            -v ON_ERROR_STOP=1 < ci/sample_data.sql
+
       - name: Validate dbt project
         run: |
           dbt parse --project-dir dbt_project --profiles-dir "$RUNNER_TEMP/dbt"
+
+      - name: Execute dbt models and tests
+        run: |
+          dbt build --project-dir dbt_project --profiles-dir "$RUNNER_TEMP/dbt"
